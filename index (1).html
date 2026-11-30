@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>주식 정보 공유 노트</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f8f9ff;--sf:#fff;--pn:#eff3ff;--pc:#e6eeff;--ink:#121c2a;--mu:#43474e;--ol:#74777f;--ln:#c4c6cf;--ac:#032448;--acc:#1f3a5f;--onac:#fff;--b:#006a63;--j:#2812b3;--er:#ba1a1a;--ok:#067647;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f141b;--sf:#090e15;--pn:#171c23;--pc:#1b2027;--ink:#dee2ed;--mu:#c1c7d3;--ol:#8b919d;--ln:#414751;--ac:#a4c9ff;--acc:#60a5fa;--onac:#00315d;--b:#4fdbc8;--j:#bdc2ff;--er:#ffb4ab;--ok:#47cd89;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f141b;--sf:#090e15;--pn:#171c23;--pc:#1b2027;--ink:#dee2ed;--mu:#c1c7d3;--ol:#8b919d;--ln:#414751;--ac:#a4c9ff;--acc:#60a5fa;--onac:#00315d;--b:#4fdbc8;--j:#bdc2ff;--er:#ffb4ab;--ok:#47cd89;color-scheme:dark}
+*,*:before,*:after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 'Noto Sans KR',system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--sf);z-index:10}
+[hidden]{display:none!important}
+a{color:var(--ac)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--sf);border-bottom:1px solid var(--ln)}
+.hi,main{max-width:1200px;margin:auto}.hi{padding:0 1.5rem}
+.top{display:flex;justify-content:space-between;align-items:center;gap:.5rem;min-height:3.8rem;border-bottom:1px solid var(--ln)}
+.top>span{display:flex;gap:.6rem;align-items:center}
+.logo{font:700 1.3rem 'Noto Serif KR',serif;color:var(--ac);text-decoration:none;letter-spacing:-.01em}
+nav{display:flex;gap:2rem;height:3rem}
+nav a{display:inline-flex;align-items:center;height:100%;border-bottom:2px solid transparent;color:var(--mu);font-weight:500;text-decoration:none}
+nav a.on{color:var(--ac);border-color:var(--acc);font-weight:700}
+nav a:nth-child(2)::before,nav a:nth-child(3)::before{content:"";width:6px;height:6px;border-radius:50%;margin-right:.4rem}
+nav a:nth-child(2)::before{background:var(--b)}nav a:nth-child(3)::before{background:var(--j)}
+main{padding:1.5rem}
+.btn,button,select{font:inherit;font-size:.88rem;font-weight:500;padding:.45rem .9rem;border:1px solid var(--ln);border-radius:4px;background:var(--sf);color:var(--ac);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:.3rem}
+.p{background:var(--acc);color:var(--onac);border-color:var(--acc)}.p:hover{background:var(--ac)}
+.gh{border-color:transparent;background:transparent;color:var(--mu)}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+input{font:inherit;width:100%;padding:.55rem .75rem;border:1px solid var(--ln);border-radius:0;background:var(--sf);color:var(--ink)}
+input:focus{border-color:var(--acc)}
+#q{height:2.75rem;margin-bottom:1rem;padding-left:2.4rem;background:var(--sf) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%2374777f' stroke-width='2'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='m13 13 4 4'/%3E%3C/svg%3E") no-repeat .8rem center}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.col{min-width:0}.b{--c:var(--b)}.j{--c:var(--j)}
+.col h2{display:flex;justify-content:space-between;align-items:center;margin:0 0 .8rem;padding:.55rem .8rem;background:var(--pn);font:700 .95rem 'Noto Sans KR',sans-serif;color:var(--ink)}
+.col h2 span::before{content:"";display:inline-block;width:.55rem;height:.55rem;background:var(--c);margin-right:.5rem}
+.col h2 small{font:500 .78rem ui-monospace,Menlo,Consolas,monospace;color:var(--mu)}
+.card{display:block;padding:1rem 1rem 1rem 1.2rem;background:var(--sf);border:1px solid var(--ln);border-left:4px solid var(--c,var(--ln));margin-bottom:.7rem;color:inherit;text-decoration:none;overflow-wrap:break-word;word-break:keep-all}
+a.card:hover{background:var(--pn)}.card.row{display:flex}
+.ct{display:flex;justify-content:space-between;align-items:center;gap:.5rem;font-size:.8rem;color:var(--mu)}.ct b{color:var(--c,var(--ac))}
+.card h3{margin:.4rem 0 .3rem;font:700 1.2rem/1.45 'Noto Serif KR',serif;color:var(--ink)}
+.card p{margin:0;color:var(--mu);font-size:.92rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tg{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.7rem;padding-top:.7rem;border-top:1px solid var(--pc)}
+.tg i,.chip{font:normal 500 .76rem 'Noto Sans KR',sans-serif;padding:.1rem .5rem;background:var(--pn);color:var(--c,var(--ac))}
+.chip{border:1px solid var(--ln);color:var(--mu);background:var(--sf)}.chip.pub{color:var(--b);border-color:var(--b)}
+.emp,.note{padding:2rem 1rem;text-align:center;color:var(--mu);background:var(--pn);border:1px solid var(--ln)}
+.note.err{background:var(--sf);border-color:var(--er)}.note h3{margin:.2rem 0 .4rem;color:var(--ink);font:700 1.1rem 'Noto Serif KR',serif}
+.mono{font:.78rem ui-monospace,Menlo,Consolas,monospace;color:var(--er);overflow-wrap:anywhere;margin:.2rem 0 .8rem}
+#cf{text-align:left;margin:.5rem 0}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:space-between}
+.row h2{margin:.5rem 0;font:700 1.6rem 'Noto Serif KR',serif}
+.row.card{padding:.8rem 1rem}
+.wrapd{max-width:46rem;margin:0 auto}
+.sub{display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap;padding-bottom:1rem;margin-bottom:1.5rem;border-bottom:1px solid var(--ln)}
+.bk{color:var(--ac);text-decoration:none;font-weight:500}.acts{display:flex;gap:.4rem}
+.art h1{font:700 2.25rem/1.4 'Noto Serif KR',serif;letter-spacing:-.02em;margin:.4rem 0;word-break:keep-all;overflow-wrap:break-word}
+.art .m{color:var(--c,var(--mu));font-size:.88rem;display:flex;flex-wrap:wrap;gap:.2rem .8rem;font-weight:500}
+.info{display:grid;grid-template-columns:auto 1fr;gap:.3rem 1rem;font-size:.9rem;margin:1rem 0 1.5rem;padding:.9rem 1rem;background:var(--pn);border-left:3px solid var(--c,var(--acc))}
+.info dt{font-weight:700;color:var(--ink)}.info dd{margin:0;overflow-wrap:anywhere;color:var(--mu)}.info .chip{margin-right:.3rem}
+.body,.ed{font:1.05rem/1.9 'Noto Serif KR',serif;overflow-wrap:anywhere;max-width:100%}.body{max-width:46rem}
+.ed{min-height:55vh;border:0;border-top:1px solid var(--ln);padding:1.2rem 0;outline:0}
+.ed table,.body table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%}
+td,th{border:1px solid var(--ln);padding:.35rem .6rem;min-width:3rem}th{background:var(--pn)}
+img{max-width:100%;height:auto}
+pre{background:var(--pn);padding:.8rem;border-radius:4px;overflow-x:auto;white-space:pre;max-width:100%;font:.85rem/1.5 ui-monospace,Menlo,Consolas,monospace}code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em}
+blockquote{margin:1rem 0;padding:.4rem 1rem;border-left:3px solid var(--ln);background:var(--pn);color:var(--mu)}
+figure{margin:1rem 0}figcaption{font:.85rem 'Noto Sans KR',sans-serif;color:var(--mu)}figure.sel{outline:2px solid var(--acc)}
+.body figcaption:empty{display:none}.ed figcaption:empty::before{content:'설명 입력';opacity:.6}
+.ttl{display:block;width:100%;font:700 1.9rem/1.4 'Noto Serif KR',serif;margin:.6rem 0;border:0;border-bottom:1px solid var(--ln);padding:.4rem 0;background:transparent}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.5rem;margin-bottom:.5rem;font-size:.85rem;color:var(--mu)}
+.dtl{margin-bottom:.4rem;font-size:.85rem;color:var(--mu)}.dtl input{width:auto}
+details.mt{margin-bottom:.5rem;border:1px solid var(--ln);background:var(--pn);padding:.3rem .8rem}details.mt summary{cursor:pointer;color:var(--ink);font-size:.9rem;font-weight:500}details.mt .meta{margin:.6rem 0 .3rem}
+.tb{display:flex;flex-wrap:wrap;gap:.3rem;margin:.5rem 0;padding:.4rem 0;border-top:1px solid var(--ln);align-items:center}.tb input{width:2.4rem;padding:.1rem}
+.tb button{padding:.25rem .4rem;font-size:.84rem}.tb select{padding:.25rem .15rem;font-size:.84rem}
+.bar{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;position:sticky;top:env(safe-area-inset-top,0px);background:var(--sf);padding:.6rem 0;border-bottom:1px solid var(--ln);z-index:4}
+.bar .sp{flex:1}.st{font-size:.88rem;color:var(--mu)}.st.ok{color:var(--ok)}.st.er{color:var(--er);font-weight:700}
+body.ed header,body.ed footer{display:none}body.ed main>*{max-width:58rem;margin-left:auto;margin-right:auto}
+.lg{max-width:28rem;margin:2rem auto;padding:2rem;background:var(--sf);border:1px solid var(--ln)}
+.lg .sqs{display:flex;gap:.4rem;padding-bottom:1rem;margin-bottom:1.2rem;border-bottom:1px solid var(--pc)}.lg .sqs i{width:.55rem;height:.55rem}
+.lg h1{margin:0 0 .4rem;font:700 1.4rem 'Noto Serif KR',serif;color:var(--ac)}.lg p{margin:0 0 1.2rem;color:var(--mu);font-size:.9rem}
+.lg label{display:block;margin:1rem 0 .3rem;font-weight:700;font-size:.9rem}.lg small{display:block;margin-top:.3rem;color:var(--ol);font-size:.78rem}
+.lg .fe{margin:.4rem 0 0;color:var(--er);font:.78rem ui-monospace,Menlo,Consolas,monospace}
+.lg .pw{position:relative}.lg .pw button{position:absolute;right:.3rem;top:50%;transform:translateY(-50%);border:0;background:transparent;padding:.2rem .5rem}
+.lg .wide{width:100%;justify-content:center;margin:1.4rem 0 1rem;height:2.75rem}.lg a{font-size:.85rem}
+.ft{max-width:1200px;margin:2rem auto 0;padding:1.5rem;border-top:1px solid var(--ln);color:var(--ol);font-size:.82rem}
+#nt{position:fixed;left:1rem;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));max-width:480px;margin:auto;background:var(--acc);color:var(--onac);padding:.7rem 1rem;border-radius:4px;z-index:20}
+@media(max-width:800px){.cols{grid-template-columns:1fr;gap:1.5rem}.hi{padding:0 1rem}main{padding:1rem}nav{gap:1.2rem}.art h1{font-size:1.7rem}.logo{font-size:1.1rem}}
+</style></head>
+<body>
+<header><div class="hi"><div class="top"><a class="logo" href="#all">주식 정보 공유 노트</a><span><button id="sh">메일로 공유</button><a id="wr" class="btn p" href="#w">글쓰기</a></span></div><nav id="tabs"></nav></div></header>
+<div id="nt" hidden></div><main id="app"></main>
+<footer class="ft">주식 정보 공유 노트 · 범수와 재진이 직접 조사해 기록합니다. 투자 권유가 아닙니다.</footer>
+<input type="file" id="fi" accept="image/*,.html,.htm,.md,.markdown,.txt,.csv,.tsv,.py,.js,.ts,.jsx,.tsx,.json,.sql,.sh,.java,.c,.cpp,.cs,.go,.rs,.php,.r,.m,.yml,.yaml,.xml,.css,.ipynb,.log" multiple hidden>
+<script>
+/* ★ 설정: 본인 GitHub 정보로 바꾸세요. GH_DRAFT에 비공개 저장소를 넣으면 초안·휴지통이 그곳에 저장됩니다. 예: {owner:'내아이디',repo:'비공개저장소',branch:'main'} */
+const GH={owner:'whroxkd8884-art',repo:'Test-Trade-recommendation',branch:'main'},GH_DRAFT=null;
+const IMG=`https://raw.githubusercontent.com/${GH.owner}/${GH.repo}/${GH.branch}/img/`;
+const S={b:'범수',j:'재진'};
+let db,usr,ast,dl,uid=null,own=false,canW=true,claims={},me=null,posts=[],q='',E=null,tm,selF=null,pasteTxt=false,pv=false,curP=null;
+const tok=()=>{try{return localStorage.getItem('sess')||''}catch(e){return''}};
+function logout(){try{localStorage.removeItem('sess');localStorage.removeItem('who')}catch(e){}uid=null}
+const AH=()=>({Authorization:'Bearer '+tok(),'Content-Type':'application/json'});
+async function rf(cp){
+ const r=await fetch('/api/store?cp='+encodeURIComponent(cp),{headers:tok()?{Authorization:'Bearer '+tok()}:{},cache:'no-store'});
+ if(r.status===401||r.status===403){if(r.status===401&&tok())logout();if(r.status===401)throw new Error('로그인이 만료됐어요. 다시 로그인해 주세요')}
+ if(!r.ok)throw new Error('읽기 실패 ('+r.status+')');
+ return{obj:await r.json()}}
+const snap=(id,v)=>({id,exists:v!==undefined,data:()=>v});
+const split=p=>{const i=p.lastIndexOf('/');return[p.slice(0,i),p.slice(i+1)]};
+async function wr(cp,id,value){
+ const r=await fetch('/api/store',{method:'PUT',headers:AH(),body:JSON.stringify({cp,id,value})});
+ if(r.status===401){logout();throw new Error('로그인이 만료됐어요. 다시 로그인해 주세요')}
+ if(!r.ok)throw new Error('저장 실패 ('+r.status+')')}
+const dref=path=>{const[cp,id]=split(path);return{
+ get:async()=>snap(id,(await rf(cp)).obj[id]),
+ set:d=>wr(cp,id,d),
+ update:async d=>{const x=await dref(path).get();return wr(cp,id,{...(x.data()||{}),...d})},
+ delete:()=>wr(cp,id,null)}};
+db={doc:dref,collection:p=>({doc:id=>dref(p+'/'+id),get:async()=>({docs:Object.entries((await rf(p)).obj).map(([k,v])=>snap(k,v))})})};
+ast={upload:async f=>{if(f.size>3e6)throw new Error('3MB를 넘는 이미지는 올릴 수 없어요');
+ const b=await new Promise((ok,no)=>{const fr=new FileReader();fr.onload=()=>ok(fr.result.split(',')[1]);fr.onerror=no;fr.readAsDataURL(f)});
+ const n=Date.now().toString(36)+Math.random().toString(36).slice(2,8)+'.'+(((f.name||'x.png').split('.').pop()||'png').replace(/[^a-z0-9]/gi,'').slice(0,5)||'png');
+ const r=await fetch('/api/image',{method:'POST',headers:AH(),body:JSON.stringify({name:n,b64:b})});
+ if(r.status===401){logout();throw new Error('로그인이 만료됐어요')}
+ if(!r.ok)throw new Error('이미지 저장 실패 ('+r.status+')');return{id:n}}};
+dl={save:async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/plain;charset=utf-8'}));a.download=filename;a.click()}};
+const $=s=>document.querySelector(s),app=$('#app'),main=h=>{app.innerHTML=h};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+function note(m,c){const n=$('#nt');n.textContent=m;n.style.background=c==='ok'?'var(--ok)':c==='er'?'var(--er)':'';n.hidden=false;clearTimeout(note.t);note.t=setTimeout(()=>n.hidden=true,6000)}
+/* ---------- 정리(sanitize): 허용된 태그·속성만 남김 ---------- */
+const OK=new Set('P BR B STRONG I EM U S H2 H3 UL OL LI BLOCKQUOTE HR TABLE THEAD TBODY TR TD TH FIGURE FIGCAPTION SPAN DIV A IMG PRE CODE'.split(' '));
+const FS={1:'.8em',2:'.9em',3:'1em',4:'1.2em',5:'1.5em',6:'2em',7:'2.5em'},KW={'x-small':'.8em',small:'.9em',medium:'1em',large:'1.2em','x-large':'1.5em','xx-large':'2em','xxx-large':'2.5em'},CR=/^[#a-z0-9(),.\s%]+$/i;
+function clean(h){let drop=0;const data=[],o=document.createElement('div');
+ const w=(n,out)=>{for(const c of [...n.childNodes]){
+  if(c.nodeType===3){out.append(c.textContent);continue}
+  if(c.nodeType!==1)continue;
+  let t=c.tagName;
+  if(/^(SCRIPT|STYLE|IFRAME|OBJECT|EMBED|FORM|INPUT|BUTTON|SVG|NOSCRIPT|HEAD|TITLE|META|LINK|TEXTAREA|SELECT)$/.test(t))continue;
+  if(t==='FONT')t='SPAN';else if(t==='H1')t='H2';else if(/^H[456]$/.test(t))t='H3';
+  if(t==='IMG'){const s=c.getAttribute('src')||'';
+   if(s.startsWith(IMG)){const i=document.createElement('img');i.src=s;i.alt=c.alt||'';out.append(i)}
+   else if(s.startsWith('data:image/'))data.push(s);else drop++;
+   continue}
+  if(!OK.has(t)){w(c,out);continue}
+  const e=document.createElement(t.toLowerCase());
+  if(t==='A'){const hr=c.getAttribute('href')||'';if(/^(https?:|mailto:)/i.test(hr)){e.href=hr;e.target='_blank';e.rel='noopener noreferrer'}}
+  if(t==='SPAN'){const col=c.style.color||c.getAttribute('color'),sz=c.getAttribute('size');let fs=c.style.fontSize;
+   if(col&&CR.test(col))e.style.color=col;if(sz&&FS[sz])fs=FS[sz];fs=KW[fs]||fs;if(fs&&/^[\d.]+(em|rem|%|px)$/.test(fs))e.style.fontSize=fs}
+  if(t==='TD'||t==='TH')for(const a of['colspan','rowspan']){const v=+c.getAttribute(a);if(v>1&&v<20)e.setAttribute(a,v)}
+  w(c,e);out.append(e)}};
+ w(new DOMParser().parseFromString(h||'','text/html').body,o);return{html:o.innerHTML,drop,data}}
+const tx=h=>{const d=document.createElement('div');d.innerHTML=clean(h).html.replace(/<\/(p|h2|h3|li|tr|td|th|div|blockquote|pre|figcaption)>/g,' </$1>');return d.textContent.replace(/\s+/g,' ').trim()};
+const d2b=s=>{const[h,b]=s.split(','),a=atob(b),u=new Uint8Array(a.length);for(let i=0;i<a.length;i++)u[i]=a.charCodeAt(i);return new Blob([u],{type:h.match(/:(.*?)[;,]/)[1]})};
+/* ---------- 데이터 읽기 ---------- */
+async function load(){
+ claims={b:'b',j:'j'};me=uid;
+ 
+ 
+ const r=await Promise.all(Object.entries(claims).map(async([sl,u])=>(await db.collection('posts/'+u+'/items').get()).docs.map(d=>({...d.data(),id:d.id,slug:sl}))));
+ posts=r.flat().sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.pubAt||0)-(a.pubAt||0))}
+/* ---------- 화면 ---------- */
+async function render(){
+ const h=location.hash.slice(1)||'all',[k,a,b]=h.split('-');
+ if(E&&k!=='e'&&$('#ed')&&E.dirty&&!await save()){note('저장하지 못해 편집 화면에 머물러요.','er');history.replaceState(null,'','#e-'+E.id);return}
+ if(k!=='e')E=null;
+ document.body.classList.toggle('ed',k==='e');
+ $('#tabs').innerHTML=[['all','전체'],['b','범수'],['j','재진']].map(([x,n])=>`<a href="#${x}" class="${k===x||(k==='p'&&a===x)?'on':''}">${n}</a>`).join('');
+ $('#wr').textContent=uid?'글쓰기':'로그인';
+ if(GH.owner.includes('YOUR'))return main('<div class="note">설정 전이에요. README 2단계에서 GH의 owner와 repo를 입력해 주세요.</div>');
+ try{await load();
+  if(k==='p')detail(a,b);else if(k==='w')await mine();else if(k==='e')await edit(a);else list(['b','j'].includes(k)?k:'all')}
+ catch(e){{main('<div class="note err"><h3>불러오지 못했어요. 잠시 뒤 새로고침해 주세요.</h3><p class="mono">'+esc(e.message||e.code)+'</p><button id="rt">다시 시도</button></div>');$('#rt').onclick=()=>render()}}}
+const card=p=>`<a class="card" href="#p-${p.slug}-${p.id}"><div class="ct"><b>${esc(p.ticker||S[p.slug])}</b><span>${esc(p.date||'')}</span></div><h3>${esc(p.title||'제목 없음')}</h3><p>${esc((p.t??=tx(p.html)).slice(0,160))}</p>${(p.tags||[]).length?`<div class="tg">${p.tags.slice(0,4).map(t=>`<i>#${esc(t)}</i>`).join('')}</div>`:''}</a>`;
+function list(k){
+ main(`<input id="q" type="search" placeholder="제목·본문·태그·종목 검색" value="${esc(q)}"><div id="res"></div>`);
+ const go=()=>{const f=p=>!q||[p.title,(p.tags||[]).join(' '),p.ticker,p.t??=tx(p.html)].join(' ').toLowerCase().includes(q.toLowerCase());
+  const col=sl=>{const l=posts.filter(p=>p.slug===sl&&f(p));return`<section class="col ${sl}"><h2><span>${S[sl]}의 기록</span><small>${l.length}편</small></h2>${l.length?l.map(card).join(''):'<p class="emp">아직 작성된 글이 없습니다</p>'}</section>`};
+  $('#res').innerHTML=k==='all'?`<div class="cols">${col('b')}${col('j')}</div>`:col(k)};
+ go();$('#q').oninput=e=>{q=e.target.value;go()}}
+function art(p){const sl=p.slug||me,u=/^https?:\/\//.test(p.srcUrl||'')?`<a href="${esc(p.srcUrl)}" target="_blank" rel="noopener noreferrer">${esc(p.srcName||p.srcUrl)}</a>`:esc(p.srcName||'');
+ const r=[['종목',esc(p.ticker)],['기준일',esc(p.asOf)],['태그',(p.tags||[]).map(t=>'<i class="chip">#'+esc(t)+'</i>').join('')],['출처',u]].filter(x=>x[1]);
+ return`<article class="art ${sl}"><h1>${esc(p.title||'제목 없음')}</h1><div class="m"><span>${S[sl]||''}</span><span>${esc(p.date||'')}</span></div>${r.length?`<dl class="info">${r.map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('')}</dl>`:''}<div class="body">${clean(p.html).html}</div></article>`}
+function detail(sl,id){const p=posts.find(x=>x.slug===sl&&x.id===id);
+ if(!p)return main('<p class="emp">글을 찾을 수 없거나 비공개 글이에요.</p><p><a class="btn" href="#all">전체 보기</a></p>');
+ curP=p;main(`<div class="wrapd"><div class="sub"><a class="bk" href="#${sl}">← ${S[sl]}의 글 목록으로</a><span class="acts">${me===sl?`<a class="btn" href="#e-${id}">수정</a>`:''}${dl?'<button data-e="md">MD</button><button data-e="html">HTML</button>':''}</span></div>`+art(p)+'</div>')}
+async function mine(){
+ if(!uid){main('<div class="lg"><div class="sqs"><i style="background:var(--b)"></i><i style="background:var(--acc)"></i><i style="background:var(--j)"></i></div><h1>작성자 로그인</h1><p>이름(범수 또는 재진)과 비밀번호를 입력해 주세요.</p><label for="nm">작성자 이름</label><input id="nm" placeholder="범수 또는 재진" autocomplete="username"><p id="nme" class="fe" hidden>‘범수’ 또는 ‘재진’만 로그인할 수 있어요. 이름을 다시 확인해 주세요.</p><label for="tk2">비밀번호</label><div class="pw"><input id="tk2" type="password" placeholder="비밀번호 입력" autocomplete="current-password"><button type="button" id="tg2" class="gh" aria-label="비밀번호 보기 전환">보기</button></div><small>로그인 상태는 이 기기에서 30일 동안 유지돼요.</small><button class="p wide" id="lg">들어가기 →</button></div>');
+ const go=async()=>{const k=Object.keys(S).find(x=>S[x]===$('#nm').value.trim());if(!k){$('#nme').hidden=false;return}
+  const pw=$('#tk2').value;if(!pw)return note('비밀번호를 입력해 주세요.','er');
+  try{const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:k,pw})});
+   if(r.status===401)throw new Error('비밀번호가 맞지 않아요');if(!r.ok)throw new Error('로그인 실패 ('+r.status+')');
+   const j=await r.json();localStorage.setItem('sess',j.token);localStorage.setItem('who',k);uid=k;render()}
+  catch(e){note(e.message,'er')}};
+ $('#lg').onclick=go;$('#nm').oninput=()=>{$('#nme').hidden=true};$('#nm').onkeydown=$('#tk2').onkeydown=e=>{if(e.key==='Enter')go()};$('#tg2').onclick=()=>{const t=$('#tk2');t.type=t.type==='password'?'text':'password';$('#tg2').textContent=t.type==='password'?'보기':'숨김'};return}
+ if(!canW)return main('<div class="note">이 계정은 글을 저장할 권한이 없어요. 사이트를 만든 분에게 편집 권한(기여자 이상)을 요청해 주세요.</div>');
+ let h='';
+ if(!me)h+=`<h2>작성자 선택</h2><p>이 Claude 계정을 어느 작성자로 연결할지 골라 주세요.</p><div class="row" style="justify-content:flex-start">${Object.keys(S).map(s=>`<button class="p" data-c="${s}" ${claims[s]?'disabled':''}>${S[s]}${claims[s]?' (이미 연결됨)':''}</button>`).join('')}</div>`;
+ else{const ms=(await db.collection('data/users/'+uid).get()).docs.map(d=>({...d.data(),id:d.id})),now=Date.now(),old=ms.filter(m=>m.deletedAt&&now-m.deletedAt>2592e6);
+  old.forEach(m=>db.doc('data/users/'+uid+'/'+m.id).delete().catch(()=>{}));
+  const live=ms.filter(m=>!old.includes(m)),act=live.filter(m=>!m.deletedAt).sort((a,b)=>b.updatedAt-a.updatedAt),tr=live.filter(m=>m.deletedAt);
+  h+=`<div class="row"><h2>${S[me]}의 글</h2><span><button id="lo">로그아웃</button> <button class="p" id="nw">새 글 쓰기</button></span></div>`+(act.map(m=>`<a class="card" style="--c:var(--${me})" href="#e-${m.id}"><div class="ct"><span class="chip${m.status==='published'?' pub':''}">${m.status==='published'?'발행됨':'초안'}</span><span>수정 ${m.updatedAt?new Date(m.updatedAt).toLocaleString('ko-KR'):''}</span></div><h3>${esc(m.title||'제목 없음')}</h3></a>`).join('')||'<p class="emp">아직 작성된 글이 없습니다</p>');
+  if(tr.length)h+=`<h2>휴지통 (30일 보관)</h2>`+tr.map(m=>`<div class="row card"><span>${esc(m.title||'제목 없음')}</span><span><button data-r="${m.id}">복원</button> <button data-x="${m.id}">영구 삭제</button></span></div>`).join('')}
+ if(own)h+=`<h2>작성자 연결 관리 (사이트 만든 사람 전용)</h2>`+Object.keys(S).map(s=>`<div class="row card"><span>${S[s]}: ${claims[s]?(claims[s]===uid?'이 계정':'다른 계정'):'연결 없음'}</span>${claims[s]?`<button data-u="${s}">연결 해제</button>`:''}</div>`).join('');
+ main(h);const lo=$('#lo');if(lo)lo.onclick=()=>{try{localStorage.removeItem('who');localStorage.removeItem('sess')}catch(e){}uid=null;if(location.hash==='#all')render();else location.hash='all'}}
+/* ---------- 편집기 ---------- */
+const ex=(c,v)=>{$('#ed').focus();document.execCommand('styleWithCSS',false,true);document.execCommand(c,false,v);mark()};
+const X={bold:()=>ex('bold'),italic:()=>ex('italic'),underline:()=>ex('underline'),h2:()=>ex('formatBlock','h2'),h3:()=>ex('formatBlock','h3'),p:()=>ex('formatBlock','p'),ul:()=>ex('insertUnorderedList'),ol:()=>ex('insertOrderedList'),q:()=>ex('formatBlock','blockquote'),hr:()=>ex('insertHorizontalRule'),
+ a:()=>{let u=prompt('링크 주소 (비우면 링크 해제)','https://');if(u===null)return;u=u.trim();ex(u?'createLink':'unlink',u?(/^(https?:|mailto:)/i.test(u)?u:'https://'+u):undefined)},
+ tbl:()=>ex('insertHTML','<table><tbody><tr><th>&nbsp;</th><th>&nbsp;</th><th>&nbsp;</th></tr>'+'<tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>'.repeat(2)+'</tbody></table><p><br></p>'),
+ undo:()=>ex('undo'),redo:()=>ex('redo'),rf:()=>ex('removeFormat'),img:()=>$('#fi').click(),
+ pm:()=>{pasteTxt=!pasteTxt;$('[data-t=pm]').textContent=pasteTxt?'텍스트만':'서식 유지'},
+ fu:()=>{selF?.previousElementSibling?.before(selF);mark()},fd:()=>{selF?.nextElementSibling?.after(selF);mark()},fx:()=>{if(selF&&confirm('이 이미지를 글에서 지울까요?')){selF.remove();selF=null;$('#fg').hidden=true;mark()}}};
+const TB=[['bold','B'],['italic','I'],['underline','U'],['h2','제목'],['h3','소제목'],['ul','• 목록'],['ol','1. 목록'],['q','인용'],['a','링크'],['tbl','표'],['undo','↶'],['redo','↷'],['rf','서식 지움'],['img','파일·이미지']];
+const setSt=(m,c='')=>{const s=$('#st');if(s){s.textContent=m;s.className='st '+c}};
+function mark(){if(!E)return;E.dirty=true;setSt('저장 안 됨');clearTimeout(tm);tm=setTimeout(save,3000)}
+function collect(){const ed=$('#ed');ed.querySelectorAll('figure').forEach(f=>{const i=f.querySelector('img');if(i)i.alt=(f.querySelector('figcaption')?.textContent||'').trim()});
+ Object.assign(E,{title:$('#ti').value.trim(),html:clean(ed.innerHTML).html,date:$('#dt').value||today(),tags:$('#tg').value.split(',').map(s=>s.trim()).filter(Boolean),ticker:$('#tk').value.trim(),asOf:$('#ao').value,srcName:$('#sn').value.trim(),srcUrl:$('#su').value.trim()})}
+const pubDoc=()=>db.collection('posts/'+uid+'/items').doc(E.id);
+function save(){if(!E||!$('#ed'))return Promise.resolve(false);
+ return E.sv||(E.sv=(async()=>{clearTimeout(tm);collect();setSt('저장 중…');
+  try{const r=db.doc('data/users/'+uid+'/'+E.id),s=await r.get();
+   if(s.exists&&(s.data().v||0)!==E.v){conf(s.data());return false}
+   await r.set({title:E.title,html:E.html,date:E.date,tags:E.tags,ticker:E.ticker,asOf:E.asOf,srcName:E.srcName,srcUrl:E.srcUrl,status:E.status,deletedAt:E.deletedAt||null,v:E.v+1,updatedAt:Date.now()});
+   E.v++;E.dirty=false;setSt('저장 완료','ok');return true}
+  catch(e){setSt('저장 실패 — 내용은 화면에 남아 있어요. 곧 다시 시도합니다','er');tm=setTimeout(save,10000);return false}
+  finally{if(E)E.sv=null}})())}
+function conf(srv){setSt('충돌: 다른 기기에서 먼저 수정했어요','er');const c=$('#cf');c.hidden=false;
+ c.innerHTML='다른 기기에서 이 글이 먼저 수정되었어요. 어느 쪽을 쓸지 골라 주세요. <button id="cm">내 내용으로 덮어쓰기</button> <button id="cs">서버 내용 불러오기</button>';
+ $('#cm').onclick=()=>{E.v=srv.v||0;c.hidden=true;save()};
+ $('#cs').onclick=()=>{if(confirm('지금 편집 중인 내용이 사라져요. 계속할까요?')){E.dirty=false;edit(E.id)}}}
+async function pub(){const prev=E.status;E.status='published';
+ if(!await save()){E.status=prev;return}
+ if(!E.title){E.status=prev;note('발행하려면 제목을 입력해 주세요.','er');return}
+ try{await pubDoc().set({title:E.title,html:E.html,date:E.date,tags:E.tags,ticker:E.ticker,asOf:E.asOf,srcName:E.srcName,srcUrl:E.srcUrl,pubAt:Date.now()});note('발행했어요.','ok');edit(E.id)}
+ catch(e){setSt('발행 실패 — 다시 시도해 주세요','er')}}
+async function unp(){try{await pubDoc().delete()}catch(e){return note('비공개 전환에 실패했어요. 다시 시도해 주세요.','er')}
+ E.status='draft';if(await save()){note('비공개로 바꿨어요.','ok');edit(E.id)}}
+async function del(){if(!confirm('이 글을 휴지통으로 옮길까요? 30일 안에는 복원할 수 있어요.'))return;
+ try{await pubDoc().delete()}catch(e){return note('삭제에 실패했어요. 다시 시도해 주세요.','er')}
+ E.deletedAt=Date.now();E.status='draft';
+ if(!await save()){E.deletedAt=null;return}
+ E=null;location.hash='w'}
+async function upImg(f){if(!ast)return note('이 계정은 이미지 업로드 권한이 없어요. 사이트 만든 분에게 문의해 주세요.','er');
+ setSt('이미지 업로드 중…');
+ try{const r=await ast.upload(f);ex('insertHTML',`<figure><img src="${IMG}${r.id}" alt=""><figcaption></figcaption></figure><p><br></p>`)}
+ catch(e){setSt('이미지 업로드 실패','er');note('이미지 업로드에 실패했어요: '+(e.message||e.code)+' 다시 시도해 주세요.','er')}}
+async function edit(id){
+ if(!uid||!me||!canW)return mine();
+ const s=await db.doc('data/users/'+uid+'/'+id).get();
+ E=s.exists?{...s.data(),id}:{id,title:'',html:'',tags:[],ticker:'',asOf:'',srcName:'',srcUrl:'',date:today(),status:'draft',v:0,deletedAt:null};
+ if(E.deletedAt){E=null;return mine()}
+ E.v=E.v||0;E.dirty=false;pv=false;selF=null;const pb=E.status==='published';
+ main(`<div class="bar"><a class="bk" href="#w">← 목록으로</a><span id="st" class="st ok">저장 완료</span><span class="sp"></span>${pb?'<button id="up" class="gh">비공개 전환</button>':''}${dl?'<button data-e="md" class="gh">.MD</button><button data-e="html" class="gh">.HTML</button>':''}<button id="dx" class="gh">삭제</button><button id="sv">임시저장</button><button id="pr">미리보기</button><button id="pb" class="p">${pb?'변경 내용 발행':'발행하기'}</button></div>
+<div id="cf" class="note" hidden></div>
+<input id="ti" class="ttl" placeholder="제목">
+<div id="meta"><div class="dtl"><label>작성일 <input id="dt" type="date"></label></div><details class="mt"><summary>주식 정보 (태그·종목·기준일·출처)</summary><div class="meta"><label>태그 (쉼표로 구분)<input id="tg" placeholder="국내주식, 관심 종목"></label><label>종목명·티커<input id="tk"></label><label>정보 기준일<input id="ao" type="date"></label><label>출처 이름<input id="sn"></label><label>출처 링크<input id="su" type="url" placeholder="https://"></label></div></details></div>
+<div class="tb"><select id="fs" aria-label="글자 크기"><option value="3">보통</option><option value="2">작게</option><option value="5">크게</option><option value="6">아주 크게</option></select><input id="co" type="color" value="#17212f" aria-label="글자색">${TB.map(([k,n])=>`<button data-t="${k}">${n}</button>`).join('')}<button data-t="pm">서식 유지</button><span id="fg" hidden><button data-t="fu">▲</button><button data-t="fd">▼</button><button data-t="fx">이미지 삭제</button></span></div>
+<div id="ed" class="ed" contenteditable="true"></div><div id="pv"></div>`);
+ const ed=$('#ed');ed.innerHTML=clean(E.html).html;
+ $('#ti').value=E.title;$('#dt').value=E.date;$('#tg').value=(E.tags||[]).join(', ');$('#tk').value=E.ticker||'';$('#ao').value=E.asOf||'';$('#sn').value=E.srcName||'';$('#su').value=E.srcUrl||'';
+ $('.tb').onmousedown=e=>{if(e.target.tagName==='BUTTON')e.preventDefault()};
+ $('#sv').onclick=save;$('#pb').onclick=pub;$('#dx').onclick=del;if(pb)$('#up').onclick=unp;
+ $('#pr').onclick=()=>{pv=!pv;if(pv){collect();$('#pv').innerHTML=art({...E,slug:me})}else $('#pv').innerHTML='';ed.hidden=pv;$('.tb').hidden=pv;$('#meta').hidden=pv;$('#ti').hidden=pv;$('#pr').textContent=pv?'편집으로':'미리보기'};
+ ed.oninput=mark;$('#meta').oninput=mark;$('#ti').oninput=mark;
+ $('#fs').onchange=e=>ex('fontSize',e.target.value);$('#co').oninput=e=>ex('foreColor',e.target.value);
+ $('#fi').onchange=async e=>{for(const f of e.target.files)await imp(f);e.target.value=''};
+ ed.onclick=e=>{selF?.classList.remove('sel');selF=e.target.closest('figure');selF?.classList.add('sel');$('#fg').hidden=!selF};
+ ed.onpaste=async e=>{const cd=e.clipboardData,fs=[...cd.files].filter(f=>f.type.startsWith('image/'));e.preventDefault();
+  if(fs.length){for(const f of fs)await upImg(f);return}
+  const h=cd.getData('text/html');
+  if(pasteTxt||!h){const t=cd.getData('text/plain');return !pasteTxt&&MDR.test(t)?ins(mdh(t)):ex('insertText',t)}
+  return ins(h)};
+ ed.ondragover=e=>{if(e.dataTransfer.types.includes('Files'))e.preventDefault()};
+ ed.ondrop=async e=>{if(!e.dataTransfer.files.length)return;e.preventDefault();for(const f of e.dataTransfer.files)await imp(f)}}
+/* ---------- 파일·마크다운 가져오기 ---------- */
+const MDR=/^(#{1,6}\s|\s*[-*+]\s|\s*\d+\.\s|```|>\s|\|.+\|)/m;
+function mdh(s){const L=s.replace(/\r/g,'').split('\n'),o=[],LI=/^\s*([-*+]|\d+\.)\s/;let i=0,m;
+ const inl=t=>esc(t).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/(^|[^*])\*([^*\s][^*]*)\*/g,'$1<i>$2</i>').replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g,'<img src="$2" alt="$1">').replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,'<a href="$2">$1</a>'),
+ sp=l=>/^(#{1,6}\s|```|>)/.test(l)||LI.test(l)||/^(-{3,}|\*{3,})$/.test(l.trim()),
+ cl=l=>l.trim().replace(/^\||\|$/g,'').split('|').map(c=>inl(c.trim()));
+ while(i<L.length){const l=L[i];
+  if(!l.trim()){i++;continue}
+  if(/^```/.test(l)){const c=[];for(i++;i<L.length&&!/^```/.test(L[i]);i++)c.push(L[i]);i++;o.push('<pre><code>'+esc(c.join('\n'))+'</code></pre>');continue}
+  if(m=l.match(/^(#{1,6})\s+(.*)/)){const n=m[1].length<2?2:3;o.push('<h'+n+'>'+inl(m[2])+'</h'+n+'>');i++;continue}
+  if(/^(-{3,}|\*{3,})$/.test(l.trim())){o.push('<hr>');i++;continue}
+  if(/^>/.test(l)){const c=[];for(;i<L.length&&/^>/.test(L[i]);i++)c.push(inl(L[i].replace(/^>\s?/,'')));o.push('<blockquote><p>'+c.join('<br>')+'</p></blockquote>');continue}
+  if(LI.test(l)){const ol=/^\s*\d/.test(l),c=[];for(;i<L.length&&LI.test(L[i]);i++)c.push('<li>'+inl(L[i].replace(/^\s*([-*+]|\d+\.)\s+/,''))+'</li>');o.push((ol?'<ol>':'<ul>')+c.join('')+(ol?'</ol>':'</ul>'));continue}
+  if(l.includes('|')&&/^\s*\|?[\s:|-]+\|?\s*$/.test(L[i+1]||'')&&(L[i+1]||'').includes('-')){const hd=cl(l),rs=[];for(i+=2;i<L.length&&L[i].includes('|');i++)rs.push('<tr>'+cl(L[i]).map(c=>'<td>'+c+'</td>').join('')+'</tr>');o.push('<table><tbody><tr>'+hd.map(c=>'<th>'+c+'</th>').join('')+'</tr>'+rs.join('')+'</tbody></table>');continue}
+  const c=[];for(;i<L.length&&L[i].trim()&&(!c.length||!sp(L[i]));i++)c.push(inl(L[i]));
+  o.push('<p>'+c.join('<br>')+'</p>')}
+ return o.join('')}
+async function ins(h,x=0){const r=clean(h);ex('insertHTML',r.html);let n=r.drop+x;for(const s of r.data){try{await upImg(d2b(s))}catch(e){n++}}if(n)note('이미지 '+n+'개는 가져오지 못했어요. 파일·이미지 버튼으로 직접 올려 주세요.','er')}
+async function imp(f){const n=f.name,x=(n.split('.').pop()||'').toLowerCase();
+ if(f.type.startsWith('image/'))return upImg(f);
+ if(f.size>3e5)return note(n+': 파일이 커서(300KB 초과) 가져오지 못했어요.','er');
+ const t=await f.text();let h;
+ if(/^html?$/.test(x)){const m=t.match(/<title[^>]*>([\s\S]*?)<\/title>/i);if(m&&!$('#ti').value.trim()){$('#ti').value=m[1].trim();mark()}h=t}
+ else if(/^(md|markdown|txt)$/.test(x))h=mdh(t);
+ else if(/^[ct]sv$/.test(x)){const d=x==='tsv'?'\t':',';h='<table><tbody>'+t.trim().split(/\r?\n/).slice(0,500).map((r,i)=>'<tr>'+r.split(d).map(c=>'<'+(i?'td':'th')+'>'+esc(c.replace(/^"|"$/g,''))+'</'+(i?'td':'th')+'>').join('')+'</tr>').join('')+'</tbody></table><p><br></p>'}
+ else h='<p><b>'+esc(n)+'</b></p><pre><code>'+esc(t)+'</code></pre><p><br></p>';
+ await ins(h)}
+/* ---------- 내려받기 ---------- */
+function md(n){let s='';for(const c of n.childNodes){if(c.nodeType===3){s+=c.textContent;continue}const t=c.tagName,i=md(c);
+ s+=t==='PRE'?'\n```\n'+c.textContent+'\n```\n':t==='CODE'?'`'+i+'`':t==='H2'?`\n## ${i}\n`:t==='H3'?`\n### ${i}\n`:/^(B|STRONG)$/.test(t)?`**${i}**`:/^(I|EM)$/.test(t)?`*${i}*`:t==='A'?`[${i}](${c.getAttribute('href')})`:t==='LI'?`- ${i}\n`:t==='BLOCKQUOTE'?`\n> ${i}\n`:t==='HR'?'\n---\n':t==='BR'?'\n':t==='IMG'?`![${c.alt}](${c.getAttribute('src')})`:t==='TR'?`| ${[...c.cells].map(x=>x.textContent.trim()).join(' | ')} |\n`:/^(P|DIV|FIGURE|TABLE|UL|OL)$/.test(t)?`\n${i}\n`:i}return s}
+async function exp(p,f){const body=clean(p.html).html,n=(p.title||'글').replace(/[\\/:*?"<>|]/g,'_');let d;
+ if(f==='md'){const e=document.createElement('div');e.innerHTML=body;
+  d=`# ${p.title}\n\n${[p.date,p.ticker,...(p.tags||[])].filter(Boolean).join(', ')}\n${p.asOf?'기준일: '+p.asOf+'\n':''}${p.srcName||p.srcUrl?'출처: '+(p.srcName||'')+' '+(p.srcUrl||'')+'\n':''}\n`+md(e).replace(/\n{3,}/g,'\n\n')}
+ else d=`<!doctype html><meta charset="utf-8"><title>${esc(p.title)}</title><h1>${esc(p.title)}</h1>${body}`;
+ try{await dl.save({filename:n+'.'+f,data:d});note('내려받았어요. 이미지는 파일이 아니라 공개 링크로 들어가요.','ok')}catch(e){note('내려받기에 실패했어요.','er')}}
+/* ---------- 시작 ---------- */
+app.onclick=async e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ try{if(d.t)return X[d.t]?.();
+  if(d.e){if(E)collect();return exp(E||curP,d.e)}
+  if(d.c){await db.doc('authorOf/'+uid).set({slug:d.c,at:Date.now()});return render()}
+  if(t.id==='nw'){location.hash='e-'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);return}
+  if(d.r){await db.doc('data/users/'+uid+'/'+d.r).update({deletedAt:null,status:'draft'});return render()}
+  if(d.x){if(confirm('영구 삭제할까요? 되돌릴 수 없어요.')){await db.doc('data/users/'+uid+'/'+d.x).delete();render()}return}
+  if(d.u){await db.doc('authorOf/'+claims[d.u]).delete();return render()}}
+ catch(err){note('처리하지 못했어요: '+(err.message||err.code),'er')}};
+$('#sh').onclick=()=>{const u=location.href,a=document.createElement('a');a.href='mailto:?subject='+encodeURIComponent('주식 정보 공유 노트')+'&body='+encodeURIComponent('주식 정보 공유 노트 링크입니다.\n'+u+'\n\n※ 로그인 없이 누구나 읽을 수 있어요.');a.target='_blank';a.click();try{navigator.clipboard.writeText(u).catch(()=>{})}catch(e){}note('메일 앱이 열리지 않으면 이 링크를 복사해 보내 주세요: '+u,'ok')};
+onbeforeunload=e=>{if(E?.dirty){e.preventDefault();return''}};
+addEventListener('hashchange',render);
+try{uid=localStorage.getItem('who')}catch(e){}
+if(!S[uid]||!tok())uid=null;
+render();
+</script></body></html>
